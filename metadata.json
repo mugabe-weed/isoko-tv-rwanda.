@@ -1,0 +1,8 @@
+{
+  "name": "ISOKO TV RWANDA",
+  "description": "Digital media, entertainment, news, culture, and official YouTube video platform for ISOKO TV RWANDA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

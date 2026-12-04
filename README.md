@@ -1,11 +1,23 @@
-<div align="center">
+# ISOKO TV RWANDA — Full-Stack Digital Media Platform
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Official digital television, entertainment, news, culture, and storytelling platform for **ISOKO TV RWANDA** ([youtube.com/@ISOKOTVRW](https://www.youtube.com/@ISOKOTVRW)).
 
-  <h1>Built with AI Studio</h2>
+## Architecture
+- **Frontend**: React 19, TypeScript, Tailwind CSS v4, React Router, Recharts, i18next (`EN` / `RW` / `FR`)
+- **Backend**: Node.js, Express, TypeScript (`server/` + `server.ts` entrypoint on port `3000`)
+- **Database**: MySQL 8 (`mysql2/promise` connection pool, parameterized SQL, normalized migrations in `server/migrations/`) with automatic verified-catalog preview fallback when MySQL is unconfigured
+- **Security & Auth**: JWT access/refresh tokens, `bcryptjs` hashing, HTTP-only iframe-compatible cookies + memory token, CSRF origin/header guards, RBAC (`SUPER_ADMIN`, `ADMIN`, `EDITOR`, `MODERATOR`, `VIEWER`), Helmet, CORS allowlist, Zod validation, `express-rate-limit`
+- **YouTube Integration**: Server-side YouTube Data API v3 proxy (`/api/youtube/*`) with TTL caching, channel verification (`UClQ7x0H6ihKBGmf8yxbkdBA`), and metadata sync preserving all 18 verified `@ISOKOTVRW` videos
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Development & Verification Commands
+```bash
+npm run dev         # Starts Express + Vite dev middleware on port 3000
+npm run lint        # Type-checks frontend (tsconfig.json) and backend (server/tsconfig.json)
+npm test            # Runs automated backend API & security tests (node:test + supertest)
+npm run build       # Builds production React bundle into dist/
+npm run db:migrate  # Applies MySQL 8 migrations (requires MYSQL_* env vars)
+npm run db:seed     # Seeds roles, categories, and verified @ISOKOTVRW catalog
+npm start           # Runs production server (dist/ + /api/*)
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+See `docs/API.md` and `docs/DEPLOYMENT.md` for endpoint documentation and MySQL 8 setup.
